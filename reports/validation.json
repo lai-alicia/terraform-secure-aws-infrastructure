@@ -1,0 +1,24 @@
+{
+  "project": "terraform-secure-aws-infrastructure",
+  "status": "validated locally, NOT deployed to AWS",
+  "terraform_version": "1.9.8",
+  "aws_provider": "hashicorp/aws ~> 5.0 (locked 5.100.0)",
+  "region_default": "ap-southeast-1",
+  "resource_blocks": 28,
+  "checks": {
+    "terraform_fmt_check": "pass",
+    "terraform_validate": "pass - Success! The configuration is valid.",
+    "static_security_tests": "7/7 pass"
+  },
+  "controls": [
+    "no 0.0.0.0/0 ingress",
+    "private EC2 no public IP",
+    "SG-to-SG app ingress",
+    "no SSH key, SSM only",
+    "IMDSv2 required",
+    "encrypted gp3 root",
+    "VPC flow logs ALL",
+    "least-privilege IAM",
+    "NAT off by default (cost guard)"
+  ]
+}

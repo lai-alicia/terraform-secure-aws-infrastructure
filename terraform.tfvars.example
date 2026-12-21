@@ -1,0 +1,16 @@
+# Copy to terraform.tfvars and adjust. NEVER commit a real tfvars file.
+aws_region         = "ap-southeast-1"
+project_name       = "secure-infra"
+environment        = "dev"
+vpc_cidr           = "10.0.0.0/16"
+availability_zones = ["ap-southeast-1a", "ap-southeast-1b"]
+
+# Replace with YOUR public IP /32 before any real deployment.
+# Default in variables.tf is a documentation-only placeholder.
+allowed_https_cidrs = ["203.0.113.10/32"]
+
+enable_nat_gateway = false # true = hourly + per-GB NAT charges
+instance_type      = "t3.micro"
+app_port           = 8080
+log_retention_days = 14
+alarm_email        = "" # e.g. "you@example.com" to enable SNS alarm mail
